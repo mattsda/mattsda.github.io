@@ -60,3 +60,8 @@ if (verbos.length && "IntersectionObserver" in window) {
   }), { rootMargin: "-45% 0px -45% 0px" });
   document.querySelectorAll(".passo").forEach((p) => acende.observe(p));
 }
+
+// No celular, os projetos abrem mostrando a tela do celular, que dá para ler.
+if (matchMedia("(max-width: 860px)").matches) {
+  document.querySelectorAll('[data-quadro] [data-ver="cel"]').forEach((b) => b.click());
+}

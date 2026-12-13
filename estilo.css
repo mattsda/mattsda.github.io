@@ -151,8 +151,10 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
 .metodo-passos { grid-column: 7 / -1; display: grid; gap: 22vh; padding: 6vh 0 10vh; }
 .passo { display: grid; gap: 24px; }
 .passo h3 { display: none; }
-.passo-tela { background: var(--accent); border-radius: 4px; padding: 28px 28px 0; overflow: hidden; aspect-ratio: 4 / 3; }
-.passo-tela img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0; }
+.passo-tela { background: var(--accent); border-radius: 4px; padding: 28px 28px 0; overflow: hidden; }
+.passo-tela img { width: 100%; height: auto; border-radius: 10px 10px 0 0; }
+.passo-tela-cel { aspect-ratio: 1600 / 920; }
+.passo-tela-cel img { width: 36%; margin: 0 auto; border-radius: 22px 22px 0 0; }
 .passo p { font-size: var(--step-lead); line-height: 1.35; max-width: 34ch; }
 
 /* ---------- Ferramentas ---------- */
@@ -195,6 +197,8 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
   .passo h3 { display: block; font-size: var(--step-sub); letter-spacing: -0.05em; font-weight: 600; margin: 0; }
   .passo p { font-size: var(--step-body); }
   .passo-tela { padding: 16px 16px 0; }
+  .passo-tela-cel { aspect-ratio: 530 / 630; }
+  .passo-tela-cel img { width: 72%; }
   .contato-corpo { grid-template-columns: 1fr; }
   .botao-escuro { width: 100%; }
   .rodape-menu { grid-template-columns: 1fr 1fr; row-gap: 40px; }
