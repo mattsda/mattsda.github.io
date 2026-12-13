@@ -65,17 +65,21 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
 .hero-credito { font-size: var(--step-small); color: var(--muted); }
 .hero-rodape .link { justify-self: end; }
 
-/* ---------- Painéis de projetos ---------- */
-.paineis { position: relative; }
-.painel { position: sticky; top: 0; display: block; height: 100svh; overflow: hidden; background: var(--escuro); text-decoration: none; }
-.painel img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transform: scale(1.18); transform-origin: 20% 20%; transition: transform 1200ms var(--sair); }
-@media (hover: hover) and (pointer: fine) { .painel:hover img { transform: scale(1.24); } }
-.painel-linha {
-  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
-  min-height: 96px; padding: 0 var(--margem); background: rgba(10, 10, 10, 0.86); color: var(--claro);
-  display: grid; grid-template-columns: 10% 1fr auto; align-items: center; gap: 16px; font-size: var(--step-body);
+/* ---------- Índice de projetos ---------- */
+.indice { padding: var(--secao) var(--margem) calc(var(--secao) / 2); display: grid; gap: 48px; }
+.indice h2 { font-size: var(--step-head); }
+.indice-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px var(--margem); }
+.indice-item { display: grid; gap: 20px; text-decoration: none; }
+.indice-tela { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--accent); border-radius: 4px; padding: 6% 6% 0; }
+.indice-tela img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0; transition: transform 700ms var(--sair); }
+.indice-texto { display: grid; gap: 6px; }
+.indice-texto strong { font-size: var(--step-sub); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; transition: color 200ms; }
+.indice-texto span { color: var(--muted); font-size: var(--step-body); }
+.indice-item:active .indice-tela img { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .indice-item:hover .indice-tela img { transform: translateY(-3%); }
+  .indice-item:hover strong { color: var(--accent); }
 }
-.painel-linha strong { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.04em; font-size: var(--step-sub);  line-height: 1; letter-spacing: -0.01em; }
 
 /* ---------- Casos: o quadrado ---------- */
 .caso { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--margem); align-items: center; padding: var(--secao) var(--margem); }
@@ -190,6 +194,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
   .hero-corpo { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 860px) {
+  .indice-grade { grid-template-columns: 1fr; gap: 48px; }
   .metodo { display: block; }
   .metodo-lado { position: static; margin-bottom: 40px; }
   .metodo-verbos { display: none; }
@@ -220,10 +225,6 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
   .hero-rodape { grid-template-columns: 1fr; }
   .hero-rodape .botao { order: -1; width: 100%; }
   .hero-rodape .link { justify-self: start; }
-  .painel { height: 82svh; }
-  .painel-linha { top: auto; bottom: 20px; transform: none; grid-template-columns: 1fr auto; padding: 14px var(--margem); row-gap: 4px; }
-  .painel-linha strong { grid-column: 1 / -1; grid-row: 1; }
-  .painel-linha span { font-size: var(--step-small); }
   .caso, .caso-invertido { grid-template-columns: 1fr; row-gap: 40px; }
   .caso-quadro, .caso-texto, .caso-invertido .caso-quadro, .caso-invertido .caso-texto { grid-column: 1; grid-row: auto; }
   .caso-itens { grid-template-columns: 1fr; row-gap: 4px; }
@@ -238,7 +239,6 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
   .hero-sala { animation: none; }
   .js .revelar { transform: none; transition: opacity 300ms linear; }
   .hero-cartao { transform: none !important; }
-  .painel img, .tela-pc, .tela-cel { transition: opacity 200ms linear; }
   .barra { transition: none; }
 }
 

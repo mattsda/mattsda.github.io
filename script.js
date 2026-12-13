@@ -25,11 +25,10 @@ if (barra && topo && "IntersectionObserver" in window) {
 // Entradas: título, texto e tela de cada seção, em sequência.
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const alvos = [];
-document.querySelectorAll(".caso, .ferramentas, .contato, .rodape, .numeros, .metodo").forEach((secao) => {
-  [...secao.querySelectorAll("h2, .caso-lide, .caso-itens, .caso-pilha, .caso-texto > .link, .quadro, .alternar, .ferramentas-frase, .ferramentas-lista > div, .contato h2, .contato-corpo > *, .rodape-menu > div, .rodape-nota, .passo-tela, .passo p, .passo h3, .numeros-grade > div, .linha-lista li, .numeros > h2, .linha h2")]
+document.querySelectorAll(".indice, .caso, .ferramentas, .contato, .rodape, .numeros, .metodo").forEach((secao) => {
+  [...secao.querySelectorAll(".indice-item, h2, .caso-lide, .caso-itens, .caso-pilha, .caso-texto > .link, .quadro, .alternar, .ferramentas-frase, .ferramentas-lista > div, .contato h2, .contato-corpo > *, .rodape-menu > div, .rodape-nota, .passo-tela, .passo p, .passo h3, .numeros-grade > div, .linha-lista li, .numeros > h2, .linha h2")]
     .forEach((el, i) => { el.classList.add("revelar"); el.style.setProperty("--i", String(i % 8)); alvos.push(el); });
 });
-document.querySelectorAll(".painel-linha").forEach((el) => { el.classList.add("revelar"); alvos.push(el); });
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((itens) => itens.forEach((it) => {
     if (it.isIntersecting) { it.target.classList.add("visivel"); io.unobserve(it.target); }
