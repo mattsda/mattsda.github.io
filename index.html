@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matheus Quadrado · Desenvolvedor full-stack</title>
+<meta name="description" content="Sistemas sob medida para empresas: CRM, loja online, atendimento no WhatsApp e plataforma de alunos, ligados ao ERP que a empresa já usa.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Matheus Quadrado · Desenvolvedor full-stack">
+<meta property="og:description" content="CRM, loja online, atendimento no WhatsApp e plataforma de alunos, ligados ao ERP que a empresa já usa.">
+<meta property="og:image" content="img/crm-001.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="hero" id="topo">
+  <img class="hero-sala" src="img/crm-001.webp" alt="Visão geral do CRM Bike Garden, com faturamento por loja" width="1920" height="1200">
+  <div class="hero-cartao" id="cartao">
+    <div class="hero-topo"><h1 class="hero-titulo"><span>Matheus</span> <span>Quadrado</span></h1><span class="hero-oficio" aria-hidden="true">Full-stack</span></div>
+    <div class="hero-corpo">
+      <p class="hero-fatos">Desenvolvedor full-stack<br>Sistemas sob medida<br>TypeScript de ponta a ponta<br>Empresas do Rio Grande do Sul</p>
+      <p class="hero-frase">CRM, loja online, atendimento no WhatsApp e plataforma de alunos, ligados ao ERP que a empresa já usa.</p>
+    </div>
+    <div class="hero-rodape">
+      <span class="hero-credito">Quatro sistemas no ar em 2026</span>
+      <a class="botao" href="#projetos">Ver os projetos</a>
+      <a class="link" href="https://github.com/mattsda">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="paineis" id="projetos" aria-label="Projetos">
+  <a class="painel" href="#crm">
+    <img src="img/crm-008.webp" alt="Tabela de serviços da oficina no CRM Bike Garden" width="1920" height="1200" loading="lazy">
+    <span class="painel-linha"><span>2026</span><strong>CRM Bike Garden</strong><span>4 lojas no RS</span></span>
+  </a>
+  <a class="painel" href="#loja">
+    <img src="img/loja-pc.webp" alt="Página inicial da loja online Bike Garden" width="1440" height="900" loading="lazy">
+    <span class="painel-linha"><span>2026</span><strong>Loja Bike Garden</strong><span>883 produtos no ar</span></span>
+  </a>
+  <a class="painel" href="#fraiberg">
+    <img src="img/fraiberg-pc.webp" alt="Conversa de WhatsApp com a ficha do cliente no atendimento Fraiberg" width="1440" height="900" loading="lazy">
+    <span class="painel-linha"><span>2026</span><strong>Atendimento Fraiberg</strong><span>WhatsApp oficial</span></span>
+  </a>
+  <a class="painel" href="#beal">
+    <img src="img/beal-pc.webp" alt="Página inicial do site da BEAL Treinamento" width="1440" height="900" loading="lazy">
+    <span class="painel-linha"><span>2026</span><strong>BEAL Treinamento</strong><span>Corrida em Porto Alegre</span></span>
+  </a>
+</section>
+
+<section class="caso campo-claro" id="crm">
+  <div class="caso-quadro" data-quadro>
+    <div class="quadro"><img data-pc="img/crm-004.webp" data-cel="img/crm-007.webp" src="img/crm-004.webp" alt="Tela de nova ordem de serviço do CRM" width="1920" height="1200" loading="lazy"></div>
+    <div class="alternar" role="group" aria-label="Ver a tela">
+      <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
+      <button type="button" aria-pressed="false" data-ver="cel">No celular do cliente</button>
+    </div>
+  </div>
+  <div class="caso-texto">
+    <h2>CRM Bike Garden</h2>
+    <p class="caso-lide">Quatro lojas de bike, em Porto Alegre, Caxias, Santa Maria e Ijuí, num só sistema ligado ao Linx Microvix.</p>
+    <dl class="caso-itens">
+      <dt>Oficina</dt><dd>Ordens de serviço em quadro, lista e agenda. O cliente acompanha a bike e aprova o orçamento por um link.</dd>
+      <dt>Vendas</dt><dd>Clientes, compras e estoque vêm do Microvix. Negociações em quadro e a fila de tarefas do dia.</dd>
+      <dt>Bike fit</dt><dd>230 relatórios Retül importados e sugestão de tamanho de quadro para cada cliente.</dd>
+      <dt>Equipe</dt><dd>Demandas, transferências entre lojas, e-mail marketing e uma extensão para o WhatsApp Web.</dd>
+    </dl>
+    <p class="caso-pilha">Next.js, NestJS, tRPC, PostgreSQL, Redis e Bun. Construído sobre o Comp AI, de código aberto. Sistema interno, com login.</p>
+  </div>
+</section>
+
+<section class="caso caso-invertido campo-escuro" id="loja">
+  <div class="caso-quadro" data-quadro>
+    <div class="quadro"><img data-pc="img/loja-pc.webp" data-cel="img/loja-cel.webp" src="img/loja-pc.webp" alt="Loja Bike Garden no computador" width="1440" height="900" loading="lazy"></div>
+    <div class="alternar" role="group" aria-label="Ver a tela">
+      <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
+      <button type="button" aria-pressed="false" data-ver="cel">No celular</button>
+    </div>
+  </div>
+  <div class="caso-texto">
+    <h2>Loja Bike Garden</h2>
+    <p class="caso-lide">Loja online oficial Specialized, com o catálogo saindo direto do estoque das quatro lojas.</p>
+    <dl class="caso-itens">
+      <dt>Catálogo</dt><dd>883 produtos publicados a partir do Microvix e completados com fotos e dados das marcas.</dd>
+      <dt>Compra</dt><dd>Pix com 5% de desconto, até 10x no cartão, retirada em qualquer loja ou envio para o Brasil.</dd>
+      <dt>Garagem</dt><dd>O cliente vê as bikes que já comprou e o que a oficina fez em cada uma.</dd>
+      <dt>Conteúdo</dt><dd>Banners, vitrines e campanhas mudados pelo painel, sem precisar de programador.</dd>
+    </dl>
+    <p class="caso-pilha">Medusa v2, Next.js, PostgreSQL e Redis.</p>
+    <a class="link" href="https://bikegarden.evoagent.cloud/">Ver a prévia no ar</a>
+  </div>
+</section>
+
+<section class="caso campo-medio" id="fraiberg">
+  <div class="caso-quadro" data-quadro>
+    <div class="quadro"><img data-pc="img/fraiberg-pc.webp" data-cel="img/fraiberg-cel-conversa.webp" src="img/fraiberg-pc.webp" alt="Atendimento Fraiberg no computador, com dados fictícios" width="1440" height="900" loading="lazy"></div>
+    <div class="alternar" role="group" aria-label="Ver a tela">
+      <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
+      <button type="button" aria-pressed="false" data-ver="cel">No celular</button>
+    </div>
+  </div>
+  <div class="caso-texto">
+    <h2>Atendimento Fraiberg</h2>
+    <p class="caso-lide">Vários atendentes no mesmo número de WhatsApp, com o cliente e o financeiro na mesma tela.</p>
+    <dl class="caso-itens">
+      <dt>Fila</dt><dd>A conversa nova vai para quem está livre no departamento. Transferir e finalizar com motivo.</dd>
+      <dt>Bling</dt><dd>Contas em aberto, boleto e Pix num toque, pedidos e orçamentos que o cliente aprova por link.</dd>
+      <dt>IA</dt><dd>Sugere a resposta, resume a conversa e transcreve os áudios do cliente.</dd>
+      <dt>App</dt><dd>Instala no celular e no computador, com notificações, relatórios e chat da equipe.</dd>
+    </dl>
+    <p class="caso-pilha">TypeScript estrito, Node.js, Preact, Chatwoot, WhatsApp Cloud API e PostgreSQL. Telas com dados fictícios.</p>
+  </div>
+</section>
+
+<section class="caso caso-invertido campo-claro" id="beal">
+  <div class="caso-quadro" data-quadro>
+    <div class="quadro"><img data-pc="img/beal-pc.webp" data-cel="img/beal-cel.webp" src="img/beal-pc.webp" alt="Site da BEAL Treinamento no computador" width="1440" height="900" loading="lazy"></div>
+    <div class="alternar" role="group" aria-label="Ver a tela">
+      <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
+      <button type="button" aria-pressed="false" data-ver="cel">No celular</button>
+    </div>
+  </div>
+  <div class="caso-texto">
+    <h2>BEAL Treinamento</h2>
+    <p class="caso-lide">Site e plataforma de uma assessoria de corrida de Porto Alegre, online e presencial.</p>
+    <dl class="caso-itens">
+      <dt>Site</dt><dd>Planos, blog e páginas editados no próprio site, com histórico de cada versão.</dd>
+      <dt>Alunos</dt><dd>Área do aluno, valor combinado com cada um e lembretes automáticos.</dd>
+      <dt>Financeiro</dt><dd>Cobrança por Pix e uma tela com tudo o que vence hoje.</dd>
+      <dt>Loja</dt><dd>Os produtos da assessoria vendidos no mesmo lugar.</dd>
+    </dl>
+    <p class="caso-pilha">Next.js, Prisma, PostgreSQL e NextAuth.</p>
+    <a class="link" href="https://beal.evoagent.cloud/">Ver o site no ar</a>
+  </div>
+</section>
+
+<section class="verbos" id="como" aria-label="Como eu trabalho">
+  <div class="verbo">
+    <img src="img/crm-010.webp" alt="" width="1920" height="1200" loading="lazy">
+    <h2 class="verbo-palavra">Entender</h2>
+    <p class="verbo-frase">Começo pelo balcão: como a equipe atende, vende e cobra hoje, e onde o tempo se perde.</p>
+  </div>
+  <div class="verbo">
+    <img src="img/crm-009.webp" alt="" width="1920" height="1200" loading="lazy">
+    <h2 class="verbo-palavra">Ligar</h2>
+    <p class="verbo-frase">O sistema conversa com o que a empresa já usa, como Linx Microvix, Bling e WhatsApp. Nada é digitado duas vezes.</p>
+  </div>
+  <div class="verbo">
+    <img src="img/crm-006.webp" alt="" width="1920" height="1200" loading="lazy">
+    <h2 class="verbo-palavra">Entregar</h2>
+    <p class="verbo-frase">Em fases curtas. Cada fase vai para o ar testada, e a próxima só começa depois da aprovação do cliente.</p>
+  </div>
+  <div class="verbo">
+    <img src="img/beal-pc-longo.webp" alt="" width="1440" height="2400" loading="lazy">
+    <h2 class="verbo-palavra">Cuidar</h2>
+    <p class="verbo-frase">Backup diário fora do servidor, revisões de segurança e todo o código guardado no GitHub.</p>
+  </div>
+</section>
+
+<section class="ferramentas" id="ferramentas">
+  <h2>Ferramentas</h2>
+  <p class="ferramentas-frase">Trabalho em TypeScript de ponta a ponta, do banco de dados à tela do celular, e cuido do servidor onde tudo roda.</p>
+  <dl class="ferramentas-lista">
+    <div><dt>Telas</dt><dd>Next.js, React, Preact, apps instaláveis (PWA)</dd></div>
+    <div><dt>Servidor</dt><dd>Node.js, NestJS, tRPC, Medusa, Prisma</dd></div>
+    <div><dt>Dados</dt><dd>PostgreSQL, Redis</dd></div>
+    <div><dt>Infraestrutura</dt><dd>Docker Swarm, Traefik, backups no Google Drive</dd></div>
+    <div><dt>Integrações</dt><dd>Linx Microvix, Bling, WhatsApp Cloud API, Gemini, Claude</dd></div>
+  </dl>
+</section>
+
+<section class="contato" id="contato">
+  <img src="img/neblina.webp" alt="Poste de sinalização na água, coberto de neblina" width="1600" height="1000" loading="lazy">
+  <div class="contato-cartao">
+    <h2>Vamos conversar</h2>
+    <p>Precisa de um sistema que caiba no jeito da sua empresa trabalhar? Me chame pelo GitHub.</p>
+    <a class="botao botao-largo" href="https://github.com/mattsda">Falar pelo GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-foto"><img src="img/fraiberg-cel-lista.webp" alt="Lista de conversas do atendimento Fraiberg no celular, com dados fictícios" width="390" height="844" loading="lazy"></div>
+  <div class="rodape-menu">
+    <p class="rodape-marca">Matheus Quadrado</p>
+    <nav aria-label="Rodapé">
+      <a href="#crm">CRM Bike Garden</a>
+      <a href="#loja">Loja Bike Garden</a>
+      <a href="#fraiberg">Atendimento Fraiberg</a>
+      <a href="#beal">BEAL Treinamento</a>
+      <a href="#como">Como eu trabalho</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <p class="rodape-nota">Telas reais dos sistemas. Dados de clientes borrados ou fictícios. Foto da neblina: Billy Lam, Unsplash.</p>
+    <p class="rodape-nota">© 2026 Matheus Quadrado</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
