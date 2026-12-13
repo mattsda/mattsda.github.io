@@ -183,26 +183,32 @@
   </div>
 </section>
 
-<section class="verbos" id="como" aria-label="Como eu trabalho">
-  <div class="verbo">
-    <img src="img/crm-010.webp" alt="" width="1920" height="1200" loading="lazy">
-    <h2 class="verbo-palavra">Entender</h2>
-    <p class="verbo-frase">Começo pelo balcão: como a equipe atende, vende e cobra hoje, e onde o tempo se perde.</p>
+<section class="metodo" id="como">
+  <div class="metodo-lado">
+    <h2>Como eu trabalho</h2>
+    <ol class="metodo-verbos" aria-hidden="true"><li data-verbo="0">Entender</li><li data-verbo="1">Ligar</li><li data-verbo="2">Entregar</li><li data-verbo="3">Cuidar</li></ol>
   </div>
-  <div class="verbo">
-    <img src="img/crm-009.webp" alt="" width="1920" height="1200" loading="lazy">
-    <h2 class="verbo-palavra">Ligar</h2>
-    <p class="verbo-frase">O sistema conversa com o que a empresa já usa, como Linx Microvix, Bling e WhatsApp. Nada é digitado duas vezes.</p>
-  </div>
-  <div class="verbo">
-    <img src="img/crm-006.webp" alt="" width="1920" height="1200" loading="lazy">
-    <h2 class="verbo-palavra">Entregar</h2>
-    <p class="verbo-frase">Em fases curtas. Cada fase vai para o ar testada, e a próxima só começa depois da aprovação do cliente.</p>
-  </div>
-  <div class="verbo">
-    <img src="img/beal-pc-longo.webp" alt="" width="1440" height="2400" loading="lazy">
-    <h2 class="verbo-palavra">Cuidar</h2>
-    <p class="verbo-frase">Backup diário fora do servidor, revisões de segurança e todo o código guardado no GitHub.</p>
+  <div class="metodo-passos">
+    <article class="passo" data-passo="0">
+      <h3>Entender</h3>
+      <div class="passo-tela"><img src="img/crm-010.webp" alt="Tela de seminovas do CRM" width="1920" height="1200" loading="lazy"></div>
+      <p>Começo pelo balcão: como a equipe atende, vende e cobra hoje, e onde o tempo se perde.</p>
+    </article>
+    <article class="passo" data-passo="1">
+      <h3>Ligar</h3>
+      <div class="passo-tela"><img src="img/crm-009.webp" alt="Tabela de serviços da oficina com os códigos do Microvix" width="1920" height="1200" loading="lazy"></div>
+      <p>O sistema conversa com o que a empresa já usa, como Linx Microvix, Bling e WhatsApp. Nada é digitado duas vezes.</p>
+    </article>
+    <article class="passo" data-passo="2">
+      <h3>Entregar</h3>
+      <div class="passo-tela"><img src="img/crm-006.webp" alt="Checklist de revisão da oficina no CRM" width="1920" height="1200" loading="lazy"></div>
+      <p>Em fases curtas. Cada fase vai para o ar testada, e a próxima só começa depois da aprovação do cliente.</p>
+    </article>
+    <article class="passo" data-passo="3">
+      <h3>Cuidar</h3>
+      <div class="passo-tela"><img src="img/beal-pc.webp" alt="Site da BEAL Treinamento no ar" width="1920" height="1200" loading="lazy"></div>
+      <p>Backup diário fora do servidor, revisões de segurança e todo o código guardado no GitHub.</p>
+    </article>
   </div>
 </section>
 
@@ -219,30 +225,25 @@
 </section>
 
 <section class="contato" id="contato">
-  <img src="img/neblina.webp" alt="Poste de sinalização na água, coberto de neblina" width="1600" height="1000" loading="lazy">
-  <div class="contato-cartao">
-    <h2>Vamos conversar</h2>
-    <p>Precisa de um sistema que caiba no jeito da sua empresa trabalhar? Me chame pelo GitHub.</p>
-    <a class="botao botao-largo" href="https://github.com/mattsda">Falar pelo GitHub</a>
+  <h2>Vamos conversar</h2>
+  <div class="contato-corpo">
+    <p>Precisa de um sistema que caiba no jeito da sua empresa trabalhar? Conte o que a equipe faz hoje e onde o tempo se perde.</p>
+    <a class="botao botao-escuro" href="https://github.com/mattsda">Falar pelo GitHub</a>
   </div>
 </section>
 </main>
 
 <footer class="rodape">
-  <div class="rodape-foto"><img src="img/fraiberg-cel-lista.webp" alt="Lista de conversas do atendimento Fraiberg no celular, com dados fictícios" width="390" height="844" loading="lazy"></div>
-  <div class="rodape-menu">
-    <p class="rodape-marca">Matheus Quadrado</p>
-    <nav aria-label="Rodapé">
-      <a href="#crm">CRM Bike Garden</a>
-      <a href="#loja">Loja Bike Garden</a>
-      <a href="#fraiberg">Atendimento Fraiberg</a>
-      <a href="#beal">BEAL Treinamento</a>
-      <a href="#como">Como eu trabalho</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <p class="rodape-nota">Telas reais dos sistemas. Dados de clientes borrados ou fictícios. Foto da neblina: Billy Lam, Unsplash.</p>
-    <p class="rodape-nota">© 2026 Matheus Quadrado</p>
-  </div>
+  <nav class="rodape-menu" aria-label="Rodapé">
+    <div><p class="rodape-titulo">Projetos</p>
+      <a href="#crm">CRM Bike Garden</a><a href="#loja">Loja Bike Garden</a><a href="#fraiberg">Atendimento Fraiberg</a><a href="#beal">BEAL Treinamento</a></div>
+    <div><p class="rodape-titulo">Página</p>
+      <a href="#numeros">Números</a><a href="#como">Como eu trabalho</a><a href="#ferramentas">Ferramentas</a><a href="#contato">Contato</a></div>
+    <div><p class="rodape-titulo">No ar</p>
+      <a href="https://bikegarden.evoagent.cloud/">bikegarden.evoagent.cloud</a><a href="https://beal.evoagent.cloud/">beal.evoagent.cloud</a><a href="https://github.com/mattsda">github.com/mattsda</a></div>
+  </nav>
+  <p class="rodape-nota">Telas reais dos sistemas. Dados de clientes borrados ou fictícios. © 2026</p>
+  <p class="rodape-nome" aria-hidden="true">Matheus Quadrado</p>
 </footer>
 
 <script src="script.js" defer></script>

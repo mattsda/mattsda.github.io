@@ -25,11 +25,11 @@ if (barra && topo && "IntersectionObserver" in window) {
 // Entradas: título, texto e tela de cada seção, em sequência.
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const alvos = [];
-document.querySelectorAll(".caso, .ferramentas, .contato-cartao, .rodape-menu, .numeros").forEach((secao) => {
-  [...secao.querySelectorAll("h2, .caso-lide, .caso-itens, .caso-pilha, .caso-texto > .link, .quadro, .alternar, .ferramentas-frase, .ferramentas-lista > div, .contato-cartao > *, .rodape-marca, .rodape nav a, .rodape-nota, .numeros-grade > div, .linha-lista li, .numeros > h2, .linha h2")]
+document.querySelectorAll(".caso, .ferramentas, .contato, .rodape, .numeros, .metodo").forEach((secao) => {
+  [...secao.querySelectorAll("h2, .caso-lide, .caso-itens, .caso-pilha, .caso-texto > .link, .quadro, .alternar, .ferramentas-frase, .ferramentas-lista > div, .contato h2, .contato-corpo > *, .rodape-menu > div, .rodape-nota, .passo-tela, .passo p, .passo h3, .numeros-grade > div, .linha-lista li, .numeros > h2, .linha h2")]
     .forEach((el, i) => { el.classList.add("revelar"); el.style.setProperty("--i", String(i % 8)); alvos.push(el); });
 });
-document.querySelectorAll(".verbo-frase, .painel-linha").forEach((el) => { el.classList.add("revelar"); alvos.push(el); });
+document.querySelectorAll(".painel-linha").forEach((el) => { el.classList.add("revelar"); alvos.push(el); });
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((itens) => itens.forEach((it) => {
     if (it.isIntersecting) { it.target.classList.add("visivel"); io.unobserve(it.target); }
@@ -47,4 +47,16 @@ if (cartao && !reduzido) {
     cartao.style.transform = `translateY(${p * 18}vh) scale(${1 - p * 0.22})`;
   };
   addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(mover); }, { passive: true });
+}
+
+// Como eu trabalho: acende o verbo do passo que está no meio da tela.
+const verbos = [...document.querySelectorAll(".metodo-verbos li")];
+if (verbos.length && "IntersectionObserver" in window) {
+  verbos[0].classList.add("ativo");
+  const acende = new IntersectionObserver((itens) => itens.forEach((it) => {
+    if (!it.isIntersecting) return;
+    const n = it.target.dataset.passo;
+    verbos.forEach((v) => v.classList.toggle("ativo", v.dataset.verbo === n));
+  }), { rootMargin: "-45% 0px -45% 0px" });
+  document.querySelectorAll(".passo").forEach((p) => acende.observe(p));
 }

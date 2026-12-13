@@ -140,11 +140,20 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
 .linha-mes { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.02em; font-size: var(--step-lead);  color: var(--accent); }
 .linha-feito { font-size: var(--step-lead); line-height: 1.3; }
 
-/* ---------- Um verbo de cada vez ---------- */
-.verbo { position: relative; height: 100svh; overflow: hidden; background: var(--escuro); color: var(--claro); }
-.verbo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; filter: brightness(0.5) grayscale(0.2); }
-.verbo-palavra { position: sticky; top: 50%; transform: translateY(-50%); text-align: center; font-size: var(--step-giant); letter-spacing: -0.03em; z-index: 1; }
-.verbo-frase { position: absolute; left: var(--margem); bottom: var(--margem); max-width: 34ch; font-size: var(--step-lead); line-height: 1.3; z-index: 1; }
+/* ---------- Como eu trabalho: verbos fixos, passos rolando ---------- */
+.metodo { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--margem); padding: var(--secao) var(--margem); background: var(--noite); }
+.metodo-lado { grid-column: 1 / span 5; position: sticky; top: 112px; align-self: start; display: grid; gap: 40px; }
+.metodo-lado h2 { font-size: var(--step-lead); color: var(--muted); font-weight: 500; letter-spacing: -0.01em; }
+.metodo-verbos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.metodo-verbos li { font-size: var(--step-head); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: #2b3032; transition: color 400ms var(--sair), transform 400ms var(--sair); transform-origin: 0 50%; }
+.metodo-verbos li.ativo { color: var(--claro); transform: translateX(12px); }
+.metodo-verbos li.ativo::before { content: ""; display: inline-block; width: 0.32em; height: 0.32em; border-radius: 50%; background: var(--accent); margin-right: 0.25em; vertical-align: 0.18em; }
+.metodo-passos { grid-column: 7 / -1; display: grid; gap: 22vh; padding: 6vh 0 10vh; }
+.passo { display: grid; gap: 24px; }
+.passo h3 { display: none; }
+.passo-tela { background: var(--accent); border-radius: 4px; padding: 28px 28px 0; overflow: hidden; aspect-ratio: 4 / 3; }
+.passo-tela img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 10px 10px 0 0; }
+.passo p { font-size: var(--step-lead); line-height: 1.35; max-width: 34ch; }
 
 /* ---------- Ferramentas ---------- */
 .ferramentas { padding: var(--secao) var(--margem); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--margem); row-gap: 48px; }
@@ -155,25 +164,20 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
 .ferramentas-lista dt { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.02em; font-size: var(--step-lead);  }
 
 /* ---------- Contato ---------- */
-.contato { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--escuro); }
-.contato > img { width: 100%; height: 100%; object-fit: cover; }
-.contato-cartao { position: absolute; top: 60px; right: 60px; width: min(400px, 100% - 32px); background: var(--bg); padding: 32px 32px 0; display: grid; gap: 20px; }
-.contato-cartao h2 { font-size: var(--step-sub); }
-.botao-largo { margin: 0 -32px; min-height: 56px; }
-
-/* ---------- Rodapé ---------- */
-.rodape { display: grid; grid-template-columns: repeat(12, 1fr); min-height: 100svh; background: var(--noite); color: var(--claro); }
-.rodape-foto { grid-column: 1 / span 6; overflow: hidden; background: var(--accent); display: grid; place-items: end center; padding-top: 10svh; }
-.rodape-foto img { width: min(78%, 520px); height: auto; }
-.rodape-menu { grid-column: 8 / span 5; padding: 80px var(--margem) var(--margem) 0; display: grid; align-content: start; gap: 28px; }
-.rodape-marca { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.02em; font-size: var(--step-lead);  letter-spacing: 0.02em; }
-.rodape nav { display: grid; gap: 12px; }
-.rodape nav a { font-family: var(--titulo); font-size: var(--step-sub); line-height: 1.05; font-weight: 600; letter-spacing: -0.04em;  text-decoration: none; transition: transform 200ms var(--sair), color 200ms; }
-@media (hover: hover) and (pointer: fine) {
-  .rodape nav:hover a { color: #5d6462; }
-  .rodape nav a:hover { color: var(--claro); transform: translateX(12px); }
-}
-.rodape-nota { font-size: var(--step-small); color: var(--muted); max-width: 46ch; }
+.contato { min-height: 90svh; background: var(--accent); color: var(--accent-ink); padding: var(--secao) var(--margem) var(--margem); display: grid; align-content: space-between; gap: 64px; }
+.contato h2 { font-size: clamp(3.5rem, 1rem + 11vw, 13rem); letter-spacing: -0.06em; line-height: 0.9; max-width: 8ch; }
+.contato-corpo { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; }
+.contato-corpo p { font-size: var(--step-lead); line-height: 1.35; max-width: 40ch; }
+.botao-escuro { background: var(--escuro); color: var(--claro); min-height: 64px; padding: 0 36px; font-size: var(--step-lead); }
+@media (hover: hover) and (pointer: fine) { .botao-escuro:hover { background: #20262a; } }
+.rodape { background: var(--escuro); color: var(--claro); padding: 96px var(--margem) 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+.rodape-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--margem); }
+.rodape-menu > div { display: grid; gap: 10px; align-content: start; }
+.rodape-titulo { font-size: var(--step-small); color: var(--muted); margin-bottom: 6px; }
+.rodape-menu a { font-size: var(--step-body); text-decoration: none; width: fit-content; transition: color 200ms, transform 200ms var(--sair); }
+@media (hover: hover) and (pointer: fine) { .rodape-menu a:hover { color: var(--accent); transform: translateX(6px); } }
+.rodape-nota { font-size: var(--step-small); color: var(--muted); }
+.rodape-nome { font-size: 11.7vw; font-weight: 600; letter-spacing: -0.065em; line-height: 0.9; white-space: nowrap; margin: 0 0 0.02em -0.05em; color: var(--claro); max-width: none; }
 
 /* ---------- Entradas ---------- */
 .js .revelar { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--sair), transform 700ms var(--sair); transition-delay: calc(var(--i, 0) * 80ms); }
@@ -184,10 +188,20 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
   .hero-corpo { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 860px) {
+  .metodo { display: block; }
+  .metodo-lado { position: static; margin-bottom: 40px; }
+  .metodo-verbos { display: none; }
+  .metodo-passos { gap: 72px; padding: 0; }
+  .passo h3 { display: block; font-size: var(--step-sub); letter-spacing: -0.05em; font-weight: 600; margin: 0; }
+  .passo p { font-size: var(--step-body); }
+  .passo-tela { padding: 16px 16px 0; }
+  .contato-corpo { grid-template-columns: 1fr; }
+  .botao-escuro { width: 100%; }
+  .rodape-menu { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .barra { gap: 16px; }
   .barra-links { display: none; }
-  .numeros-grade { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-  .numeros-grade dt { font-size: 28vw; }
+  .numeros-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .numeros-grade dt { font-size: 19vw; }
   .numeros-grade dd { font-size: var(--step-body); }
   .linha h2, .linha-lista { grid-column: 1 / -1; }
   .linha h2 { margin-bottom: 24px; }
@@ -210,18 +224,9 @@ h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -0.045em;
   .caso-quadro, .caso-texto, .caso-invertido .caso-quadro, .caso-invertido .caso-texto { grid-column: 1; grid-row: auto; }
   .caso-itens { grid-template-columns: 1fr; row-gap: 4px; }
   .caso-itens dd { margin-bottom: 12px; }
-  .verbo-palavra { font-size: 24vw; }
-  .verbo-frase { right: var(--margem); font-size: var(--step-body); }
   .ferramentas h2 { font-size: 17vw; }
   .ferramentas-frase, .ferramentas-lista { grid-column: 1 / -1; }
   .ferramentas-lista div { grid-template-columns: 1fr; gap: 2px; }
-  .contato { height: auto; min-height: 0; padding-bottom: 32px; }
-  .contato > img { height: 70svh; }
-  .contato-cartao { position: relative; top: auto; right: auto; width: auto; margin: -80px 16px 0; }
-  .rodape { grid-template-columns: 1fr; }
-  .rodape-foto, .rodape-menu { grid-column: 1; }
-  .rodape-foto { height: 50svh; }
-  .rodape-menu { padding: 48px var(--margem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
