@@ -85,11 +85,18 @@ h1, h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase
 .caso-texto { grid-column: 8 / span 5; display: grid; gap: 28px; justify-items: start; }
 .caso-invertido .caso-quadro { grid-column: 7 / span 6; grid-row: 1; }
 .caso-invertido .caso-texto { grid-column: 1 / span 5; grid-row: 1; }
-.quadro { aspect-ratio: 1 / 1; overflow: hidden; background: var(--ink); }
-.quadro img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity 260ms ease, transform 600ms var(--sair); }
-.quadro.no-celular { background: var(--accent); }
-.quadro.no-celular img { object-fit: contain; object-position: center; padding: 6% 0 0; }
-.quadro.trocando img { opacity: 0; transform: scale(0.98); }
+.quadro { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--accent); transition: transform 500ms var(--sair); }
+.campo-escuro .quadro { background: #2b2b2b; }
+.campo-medio .quadro { background: var(--ink); }
+.tela-pc, .tela-cel { position: absolute; height: auto; transition: transform 700ms var(--sair), opacity 500ms ease, filter 500ms ease; }
+.tela-pc { left: 6%; top: 9%; width: 88%; transform-origin: 0 0; }
+.tela-cel { right: 6%; bottom: -8%; width: 31%; transform-origin: 100% 100%; }
+.quadro[data-modo="cel"] .tela-pc { transform: translate(-4%, -6%) scale(0.92); filter: brightness(0.55); }
+.quadro[data-modo="cel"] .tela-cel { transform: translate(-55%, -14%) scale(1.42); }
+@media (hover: hover) and (pointer: fine) {
+  .quadro:hover .tela-pc { transform: translateY(-1.5%); }
+  .quadro[data-modo="cel"]:hover .tela-pc { transform: translate(-4%, -7%) scale(0.92); }
+}
 .caso h2 { font-size: var(--step-head); }
 .caso-lide { font-size: var(--step-lead); line-height: 1.3; }
 .caso-itens { display: grid; grid-template-columns: max-content 1fr; column-gap: 24px; row-gap: 14px; }
@@ -107,9 +114,34 @@ h1, h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase
 .campo-escuro .alternar button[aria-pressed="true"] { background: var(--bg); color: var(--ink); }
 .alternar button:active { transform: scale(0.97); }
 
+/* ---------- Barra ---------- */
+.barra { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 32px; min-height: 64px; padding: 0 var(--margem); background: var(--ink); color: var(--bg); transition: transform 400ms var(--sair); }
+.js .barra { transform: translateY(-100%); }
+.js .barra.aparece { transform: none; }
+.barra a { text-decoration: none; }
+.barra-marca { font-family: var(--titulo); font-size: var(--step-lead); text-transform: uppercase; letter-spacing: 0.01em; margin-right: auto; }
+.barra-links { display: flex; gap: 28px; }
+.barra-links a { font-size: var(--step-body); position: relative; padding: 4px 0; }
+.barra-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--bg); transition: right 260ms var(--sair); }
+.barra-links a:hover::after, .barra-links a[aria-current="true"]::after { right: 0; }
+.botao-barra { min-height: 44px; padding: 0 20px; }
+
+/* ---------- Números e linha do tempo ---------- */
+.numeros { padding: var(--secao) var(--margem); background: var(--accent); color: var(--accent-ink); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--margem); row-gap: 64px; }
+.numeros > h2 { grid-column: 1 / -1; font-size: var(--step-head); }
+.numeros-grade { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--margem); row-gap: 56px; }
+.numeros-grade dt { font-family: var(--titulo); font-size: var(--step-giant); line-height: 0.8; letter-spacing: -0.03em; }
+.numeros-grade dd { font-size: var(--step-lead); line-height: 1.3; max-width: 22ch; margin-top: 12px; }
+.linha { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--margem); background: var(--ink); color: var(--bg); padding: 48px var(--margem); margin: 0 calc(-1 * var(--margem)) calc(-1 * var(--secao)); }
+.linha h2 { grid-column: 1 / span 3; font-size: var(--step-head); }
+.linha-lista { grid-column: 5 / span 8; list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.linha-lista li { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; align-items: baseline; }
+.linha-mes { font-family: var(--titulo); font-size: var(--step-lead); text-transform: uppercase; color: #9fd0dc; }
+.linha-feito { font-size: var(--step-lead); line-height: 1.3; }
+
 /* ---------- Um verbo de cada vez ---------- */
 .verbo { position: relative; height: 100svh; overflow: hidden; background: var(--ink); color: var(--bg); }
-.verbo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; filter: brightness(0.42) grayscale(0.3); }
+.verbo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; filter: brightness(0.5) grayscale(0.2); }
 .verbo-palavra { position: sticky; top: 50%; transform: translateY(-50%); text-align: center; font-size: var(--step-giant); letter-spacing: -0.03em; z-index: 1; }
 .verbo-frase { position: absolute; left: var(--margem); bottom: var(--margem); max-width: 34ch; font-size: var(--step-lead); line-height: 1.3; z-index: 1; }
 
@@ -151,6 +183,16 @@ h1, h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase
   .hero-corpo { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 860px) {
+  .barra { gap: 16px; }
+  .barra-links { display: none; }
+  .numeros-grade { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .numeros-grade dt { font-size: 28vw; }
+  .numeros-grade dd { font-size: var(--step-body); }
+  .linha h2, .linha-lista { grid-column: 1 / -1; }
+  .linha h2 { margin-bottom: 24px; }
+  .linha-lista li { grid-template-columns: 1fr; gap: 2px; }
+  .linha-feito { font-size: var(--step-body); }
+  .tela-cel { width: 34%; }
   .hero-cartao { min-height: 70svh; padding: 20px; gap: 20px; }
   .hero-topo { font-size: 15vw; }
   .hero-titulo { flex-direction: column; gap: 0; }
@@ -186,5 +228,6 @@ h1, h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase
   .hero-sala { animation: none; }
   .js .revelar { transform: none; transition: opacity 300ms linear; }
   .hero-cartao { transform: none !important; }
-  .painel img, .quadro img { transition: opacity 200ms linear; }
+  .painel img, .tela-pc, .tela-cel { transition: opacity 200ms linear; }
+  .barra { transition: none; }
 }

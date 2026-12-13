@@ -1,31 +1,32 @@
 document.documentElement.classList.add("js");
 
-// O quadrado: alterna a tela entre computador e celular.
+// O quadrado: destaca a tela do computador ou a do celular.
 document.querySelectorAll("[data-quadro]").forEach((bloco) => {
   const quadro = bloco.querySelector(".quadro");
-  const img = quadro.querySelector("img");
   const botoes = bloco.querySelectorAll("[data-ver]");
   botoes.forEach((b) => b.addEventListener("click", () => {
-    const ver = b.dataset.ver;
-    if (b.getAttribute("aria-pressed") === "true") return;
     botoes.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    quadro.classList.add("trocando");
-    const nova = new Image();
-    nova.src = img.dataset[ver];
-    const trocar = () => {
-      img.src = nova.src;
-      quadro.classList.toggle("no-celular", ver === "cel");
-      requestAnimationFrame(() => quadro.classList.remove("trocando"));
-    };
-    nova.decode ? nova.decode().then(trocar, trocar) : (nova.onload = trocar);
+    quadro.dataset.modo = b.dataset.ver;
   }));
 });
+
+// A barra aparece depois do topo e marca a seção atual.
+const barra = document.querySelector(".barra");
+const topo = document.getElementById("topo");
+if (barra && topo && "IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => barra.classList.toggle("aparece", !e.isIntersecting), { threshold: 0.25 }).observe(topo);
+  const links = [...barra.querySelectorAll(".barra-links a")];
+  const marcar = new IntersectionObserver((itens) => itens.forEach((it) => {
+    if (it.isIntersecting) links.forEach((l) => l.setAttribute("aria-current", String(l.getAttribute("href") === "#" + it.target.id)));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((l) => { const s = document.querySelector(l.getAttribute("href")); if (s) marcar.observe(s); });
+} else if (barra) barra.classList.add("aparece");
 
 // Entradas: título, texto e tela de cada seção, em sequência.
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const alvos = [];
-document.querySelectorAll(".caso, .ferramentas, .contato-cartao, .rodape-menu").forEach((secao) => {
-  [...secao.querySelectorAll("h2, .caso-lide, .caso-itens, .caso-pilha, .caso-texto > .link, .quadro, .alternar, .ferramentas-frase, .ferramentas-lista > div, .contato-cartao > *, .rodape-marca, nav a, .rodape-nota")]
+document.querySelectorAll(".caso, .ferramentas, .contato-cartao, .rodape-menu, .numeros").forEach((secao) => {
+  [...secao.querySelectorAll("h2, .caso-lide, .caso-itens, .caso-pilha, .caso-texto > .link, .quadro, .alternar, .ferramentas-frase, .ferramentas-lista > div, .contato-cartao > *, .rodape-marca, .rodape nav a, .rodape-nota, .numeros-grade > div, .linha-lista li, .numeros > h2, .linha h2")]
     .forEach((el, i) => { el.classList.add("revelar"); el.style.setProperty("--i", String(i % 8)); alvos.push(el); });
 });
 document.querySelectorAll(".verbo-frase, .painel-linha").forEach((el) => { el.classList.add("revelar"); alvos.push(el); });

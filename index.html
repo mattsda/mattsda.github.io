@@ -17,6 +17,17 @@
 </head>
 <body>
 
+<nav class="barra" aria-label="Principal">
+  <a class="barra-marca" href="#topo">Matheus Quadrado</a>
+  <div class="barra-links">
+    <a href="#projetos">Projetos</a>
+    <a href="#numeros">Números</a>
+    <a href="#como">Como trabalho</a>
+    <a href="#ferramentas">Ferramentas</a>
+  </div>
+  <a class="botao botao-barra" href="#contato">Contato</a>
+</nav>
+
 <header class="hero" id="topo">
   <img class="hero-sala" src="img/crm-001.webp" alt="Visão geral do CRM Bike Garden, com faturamento por loja" width="1920" height="1200">
   <div class="hero-cartao" id="cartao">
@@ -55,8 +66,11 @@
 
 <section class="caso campo-claro" id="crm">
   <div class="caso-quadro" data-quadro>
-    <div class="quadro"><img data-pc="img/crm-004.webp" data-cel="img/crm-007.webp" src="img/crm-004.webp" alt="Tela de nova ordem de serviço do CRM" width="1920" height="1200" loading="lazy"></div>
-    <div class="alternar" role="group" aria-label="Ver a tela">
+    <div class="quadro" data-modo="pc">
+      <img class="tela-pc" src="img/crm-004.webp" alt="Nova ordem de serviço no CRM, no computador" width="1440" height="900" loading="lazy">
+      <img class="tela-cel" src="img/crm-cel.webp" alt="Página da ordem de serviço que o cliente abre no celular" width="390" height="844" loading="lazy">
+    </div>
+    <div class="alternar" role="group" aria-label="Destacar a tela">
       <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
       <button type="button" aria-pressed="false" data-ver="cel">No celular do cliente</button>
     </div>
@@ -76,8 +90,11 @@
 
 <section class="caso caso-invertido campo-escuro" id="loja">
   <div class="caso-quadro" data-quadro>
-    <div class="quadro"><img data-pc="img/loja-pc.webp" data-cel="img/loja-cel.webp" src="img/loja-pc.webp" alt="Loja Bike Garden no computador" width="1440" height="900" loading="lazy"></div>
-    <div class="alternar" role="group" aria-label="Ver a tela">
+    <div class="quadro" data-modo="pc">
+      <img class="tela-pc" src="img/loja-pc.webp" alt="Loja Bike Garden no computador" width="1440" height="900" loading="lazy">
+      <img class="tela-cel" src="img/loja-cel.webp" alt="Loja Bike Garden no celular" width="390" height="844" loading="lazy">
+    </div>
+    <div class="alternar" role="group" aria-label="Destacar a tela">
       <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
       <button type="button" aria-pressed="false" data-ver="cel">No celular</button>
     </div>
@@ -98,8 +115,11 @@
 
 <section class="caso campo-medio" id="fraiberg">
   <div class="caso-quadro" data-quadro>
-    <div class="quadro"><img data-pc="img/fraiberg-pc.webp" data-cel="img/fraiberg-cel-conversa.webp" src="img/fraiberg-pc.webp" alt="Atendimento Fraiberg no computador, com dados fictícios" width="1440" height="900" loading="lazy"></div>
-    <div class="alternar" role="group" aria-label="Ver a tela">
+    <div class="quadro" data-modo="pc">
+      <img class="tela-pc" src="img/fraiberg-pc.webp" alt="Atendimento Fraiberg no computador, com dados fictícios" width="1440" height="900" loading="lazy">
+      <img class="tela-cel" src="img/fraiberg-cel-conversa.webp" alt="Conversa no celular, com dados fictícios" width="390" height="844" loading="lazy">
+    </div>
+    <div class="alternar" role="group" aria-label="Destacar a tela">
       <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
       <button type="button" aria-pressed="false" data-ver="cel">No celular</button>
     </div>
@@ -119,8 +139,11 @@
 
 <section class="caso caso-invertido campo-claro" id="beal">
   <div class="caso-quadro" data-quadro>
-    <div class="quadro"><img data-pc="img/beal-pc.webp" data-cel="img/beal-cel.webp" src="img/beal-pc.webp" alt="Site da BEAL Treinamento no computador" width="1440" height="900" loading="lazy"></div>
-    <div class="alternar" role="group" aria-label="Ver a tela">
+    <div class="quadro" data-modo="pc">
+      <img class="tela-pc" src="img/beal-pc.webp" alt="Site da BEAL Treinamento no computador" width="1440" height="900" loading="lazy">
+      <img class="tela-cel" src="img/beal-cel.webp" alt="Site da BEAL no celular" width="390" height="844" loading="lazy">
+    </div>
+    <div class="alternar" role="group" aria-label="Destacar a tela">
       <button type="button" aria-pressed="true" data-ver="pc">No computador</button>
       <button type="button" aria-pressed="false" data-ver="cel">No celular</button>
     </div>
@@ -136,6 +159,27 @@
     </dl>
     <p class="caso-pilha">Next.js, Prisma, PostgreSQL e NextAuth.</p>
     <a class="link" href="https://beal.evoagent.cloud/">Ver o site no ar</a>
+  </div>
+</section>
+
+<section class="numeros" id="numeros">
+  <h2>Em números</h2>
+  <dl class="numeros-grade">
+    <div><dt>4</dt><dd>sistemas no ar, usados todos os dias por equipes de verdade</dd></div>
+    <div><dt>4</dt><dd>lojas da Bike Garden ligadas ao mesmo CRM</dd></div>
+    <div><dt>883</dt><dd>produtos publicados na loja direto do estoque</dd></div>
+    <div><dt>230</dt><dd>relatórios de bike fit importados para o CRM</dd></div>
+    <div><dt>15</dt><dd>fases do atendimento Fraiberg aprovadas pelo cliente</dd></div>
+    <div><dt>108</dt><dd>testes automáticos rodando a cada mudança no atendimento</dd></div>
+  </dl>
+  <div class="linha">
+    <h2>2026</h2>
+    <ol class="linha-lista">
+      <li><span class="linha-mes">Setembro</span><span class="linha-feito">CRM Bike Garden entra em uso nas quatro lojas.</span></li>
+      <li><span class="linha-mes">Outubro</span><span class="linha-feito">Oficina, bike fit e e-mail marketing chegam ao CRM.</span></li>
+      <li><span class="linha-mes">Novembro</span><span class="linha-feito">Site e plataforma da BEAL no ar, com área do aluno e Pix.</span></li>
+      <li><span class="linha-mes">Dezembro</span><span class="linha-feito">Prévia da loja Bike Garden e o atendimento Fraiberg no WhatsApp oficial.</span></li>
+    </ol>
   </div>
 </section>
 
